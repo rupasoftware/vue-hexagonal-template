@@ -1,0 +1,48 @@
+{
+  "version": "0.1.0",
+  "license": "MIT",
+  "name": "vue-hexagonal-template",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  },
+  "author": "RUPA Software",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --max-warnings 0",
+    "test:unit": "node --test \"test/unit/*.test.js\"",
+    "test:e2e": "playwright test",
+    "test:security": "node --test \"test/security/*.test.js\"",
+    "test:performance:budgets": "npm run build && node --test test/performance/budgets.test.js",
+    "test:performance": "npm run build && npx --yes --package=@lhci/cli@0.15.1 lhci autorun --config=test/performance/lighthouserc.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/vue-fontawesome": "^3.3.3",
+    "vue": "^3.5.46",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.14.0",
+    "sass": "^1.108.2",
+    "vite": "^8.4.0",
+    "vite-plugin-vue-devtools": "^8.2.1",
+    "vue-eslint-parser": "^10.4.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rupasoftware/vue-hexagonal-template.git"
+  }
+}
