@@ -5,8 +5,8 @@ import { RouterLink } from 'vue-router'
 <template>
   <section class="shell inner-page" data-enter>
     <p class="kicker"><span></span> 404</p>
-    <h1>Página não encontrada.</h1>
-    <p class="lead">O endereço pode ter mudado ou sido digitado incorretamente.</p>
-    <RouterLink class="button primary" :to="{ name: 'home' }">Voltar ao início <span aria-hidden="true">→</span></RouterLink>
+    <h1>Page not found.</h1>
+    <p class="lead">The address may have changed or been entered incorrectly.</p>
+    <RouterLink class="button primary" :to="{ name: 'home' }">Back to home <span aria-hidden="true">→</span></RouterLink>
   </section>
 </template>

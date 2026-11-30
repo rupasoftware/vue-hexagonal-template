@@ -4,7 +4,7 @@ import { createSubmitContact } from '../../src/domains/contact/application/submi
 import { createHttpContactGateway } from '../../src/domains/contact/adapters/httpContactGateway.js'
 import { previewContactGateway } from '../../src/domains/contact/adapters/previewContactGateway.js'
 
-const valid = { name: 'Pessoa Exemplo', email: 'pessoa@example.com', message: 'Quero conversar sobre um projeto.' }
+const valid = { name: 'Example Person', email: 'person@example.com', message: 'I would like to discuss a project.' }
 
 test('invalid data stays outside the gateway', async () => {
   let calls = 0

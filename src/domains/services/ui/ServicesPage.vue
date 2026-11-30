@@ -5,15 +5,15 @@ import { services } from '../domain/services.js'
 
 <template>
   <section class="shell inner-page" data-enter>
-    <p class="kicker"><span></span> CATÁLOGO DE EXEMPLO</p>
-    <h1>Serviços</h1>
-    <p class="lead">Uma estrutura para apresentar o que sua empresa oferece.</p>
+    <p class="kicker"><span></span> SAMPLE CATALOG</p>
+    <h1>Services</h1>
+    <p class="lead">A starting point for showing what your business offers.</p>
     <div class="service-list">
       <article v-for="service in services" :key="service.id" class="service-row">
         <h2>{{ service.title }}</h2>
         <p>{{ service.description }}</p>
       </article>
     </div>
-    <RouterLink class="button primary" :to="{ name: 'contact' }">Entrar em contato <span aria-hidden="true">→</span></RouterLink>
+    <RouterLink class="button primary" :to="{ name: 'contact' }">Get in touch <span aria-hidden="true">→</span></RouterLink>
   </section>
 </template>

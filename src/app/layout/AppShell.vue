@@ -15,14 +15,14 @@ watch(() => route.path, async () => {
 </script>
 
 <template>
-  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <RouterLink class="brand" :to="{ name: 'home' }" :aria-label="site.shortName + ', início'">
+      <RouterLink class="brand" :to="{ name: 'home' }" :aria-label="site.shortName + ', home'">
         <span class="brand-icon" aria-hidden="true"></span>
         <span>{{ site.shortName }}</span>
       </RouterLink>
-      <nav class="nav" aria-label="Principal">
+      <nav class="nav" aria-label="Main">
         <RouterLink v-for="item in navigation" :key="item.name" :to="{ name: item.name }">{{ item.label }}</RouterLink>
       </nav>
       <a class="source-link" :href="site.repositoryUrl"><FontAwesomeIcon :icon="faGithub" aria-hidden="true" /> GitHub <span aria-hidden="true">↗</span></a>
@@ -34,7 +34,7 @@ watch(() => route.path, async () => {
   <footer class="site-footer">
     <div class="shell footer-inner">
       <span>{{ site.name }}</span>
-      <a :href="site.ownerUrl">Mantido por {{ site.owner }} <span aria-hidden="true">↗</span></a>
+      <a :href="site.ownerUrl">Maintained by {{ site.owner }} <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 </template>

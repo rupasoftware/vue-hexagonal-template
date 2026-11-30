@@ -2,13 +2,14 @@ import { expect, test } from '@playwright/test'
 
 test('navigates through the four domains and reloads a nested route', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Seu próximo')
-  const navigation = page.getByRole('navigation', { name: 'Principal' })
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Your next')
+  const navigation = page.getByRole('navigation', { name: 'Main' })
   for (const [link, route, heading] of [
-    ['Serviços', '/services', 'Serviços'],
-    ['Sobre', '/about', 'Regras do projeto'],
-    ['Contato', '/contact', 'Contato'],
-    ['Início', '/', 'Seu próximo'],
+    ['Services', '/services', 'Services'],
+    ['About', '/about', 'Keep business rules'],
+    ['Contact', '/contact', 'Contact'],
+    ['Home', '/', 'Your next'],
   ]) {
     await navigation.getByRole('link', { name: link }).click()
     await expect(page).toHaveURL(new RegExp(route + '$'))
@@ -18,20 +19,20 @@ test('navigates through the four domains and reloads a nested route', async ({ p
   }
   await page.goto('/services')
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Serviços', exact: true })).toBeVisible()
-  await page.goto('/rota-inexistente')
-  await expect(page.getByRole('heading', { name: 'Página não encontrada.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Services', exact: true })).toBeVisible()
+  await page.goto('/missing-page')
+  await expect(page.getByRole('heading', { name: 'Page not found.' })).toBeVisible()
 })
 
 test('validates contact and confirms preview without sending data', async ({ page }) => {
   await page.goto('/contact')
-  const button = page.getByRole('button', { name: 'Validar mensagem' })
+  const button = page.getByRole('button', { name: 'Validate message' })
   await button.click()
-  await expect(page.getByLabel('Nome')).toBeFocused()
-  await expect(page.getByLabel('E-mail')).toHaveAttribute('aria-invalid', 'true')
-  await page.getByLabel('Nome').fill('Pessoa Exemplo')
-  await page.getByLabel('E-mail').fill('pessoa@example.com')
-  await page.getByLabel('Mensagem').fill('Quero conversar sobre um projeto.')
+  await expect(page.getByLabel('Name')).toBeFocused()
+  await expect(page.getByLabel('Email')).toHaveAttribute('aria-invalid', 'true')
+  await page.getByLabel('Name').fill('Example Person')
+  await page.getByLabel('Email').fill('person@example.com')
+  await page.getByLabel('Message').fill('I would like to discuss a project.')
   await button.click()
-  await expect(page.getByRole('status')).toHaveText('Mensagem válida. Nenhum dado foi enviado.')
+  await expect(page.getByRole('status')).toHaveText('Message is valid. No data was sent.')
 })

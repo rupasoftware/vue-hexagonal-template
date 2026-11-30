@@ -1,5 +1,5 @@
 export const services                     = [
-  { id: 'sites', title: 'Sites institucionais', description: 'Apresente sua empresa, seus serviços e seus canais de contato em um site responsivo.' },
-  { id: 'interfaces', title: 'Interfaces web', description: 'Organize fluxos de navegação e formulários em componentes reutilizáveis.' },
-  { id: 'integracoes', title: 'Integrações', description: 'Conecte a interface a APIs de atendimento, catálogos ou outros sistemas.' },
+  { id: 'sites', title: 'Business websites', description: 'Introduce your company, its services, and ways to get in touch on a responsive website.' },
+  { id: 'interfaces', title: 'Web interfaces', description: 'Build navigation and forms with reusable components.' },
+  { id: 'integrations', title: 'Integrations', description: 'Connect the interface to support APIs, catalogs, or other systems.' },
 ]

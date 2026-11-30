@@ -12,13 +12,13 @@ export function validateContact(input                ) {
   const errors                = {}
 
   if (!message.name || message.name.length > contactLimits.name) {
-    errors.name = 'Informe um nome com até 120 caracteres.'
+    errors.name = 'Enter a name of up to 120 characters.'
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(message.email) || message.email.length > contactLimits.email) {
-    errors.email = 'Informe um e-mail válido.'
+    errors.email = 'Enter a valid email address.'
   }
   if (message.message.length < 10 || message.message.length > contactLimits.message) {
-    errors.message = 'Escreva entre 10 e 2.000 caracteres.'
+    errors.message = 'Enter a message between 10 and 2,000 characters.'
   }
   return { message, errors }
 }

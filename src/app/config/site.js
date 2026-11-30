@@ -1,7 +1,7 @@
 export const site = {
   name: 'Vue Hexagonal Template',
-  language: 'pt-BR',
-  description: 'Starter Vue com arquitetura hexagonal, mantido pela RUPA Software.',
+  language: 'en',
+  description: 'A Vue starter with hexagonal architecture, maintained by RUPA Software.',
   shortName: 'Vue Hexagonal',
   owner: 'RUPA Software',
   ownerUrl: 'https://github.com/rupasoftware',
