@@ -36,6 +36,8 @@ Use this starter to build a business website with Vue 3, Vue Router, Vite, and S
 
 Use Node.js 22.18 or later in the 22.x series, or Node.js 24.12 or later, with npm.
 
+The reference Node.js version is in [`.node-version`](.node-version).
+
 ```sh
 npm ci
 npm run dev
@@ -113,6 +115,8 @@ Compose serves the site at [127.0.0.1:8080](http://127.0.0.1:8080). Set `HOST_PO
 | Verify Nginx with the container running | `npm run test:security` |
 
 Vite enables Vue DevTools in development. The [CI workflow](.github/workflows/ci.yml) runs lint, unit tests, bundle size checks, and Playwright on Linux and Windows, and verifies the container on Linux.
+
+Set `PLAYWRIGHT_PREBUILT=1` when the production build already exists. GitHub Actions reuses the build from the asset budget check and uploads the JUnit report and traces from failed browser tests.
 
 ---
 

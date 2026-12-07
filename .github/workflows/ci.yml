@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   checks:
     strategy:
@@ -15,9 +19,12 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         node: ['22.18.0', '24.12.0']
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -25,16 +32,34 @@ jobs:
       - run: npm run lint
       - run: npm run test:unit
       - run: npm run test:performance:budgets
-      - run: npx playwright install chromium
-      - run: npm run test:e2e
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: npx playwright install chromium
+      - name: Run Playwright against the production build
+        env:
+          PLAYWRIGHT_PREBUILT: "1"
+          PLAYWRIGHT_JUNIT_OUTPUT_FILE: test-results/junit.xml
+        run: npm run test:e2e -- --reporter=list,junit
+      - name: Upload Playwright results
+        if: always() && !cancelled() && !env.ACT
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: playwright-${{ matrix.os }}-node-${{ matrix.node }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
 
   container:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          node-version: '24.12.0'
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
       - run: docker compose up --build --wait
       - run: npm run test:security
       - if: always()
